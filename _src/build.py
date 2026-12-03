@@ -9,7 +9,7 @@ from posts import POSTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://madebyoddwell.com"
-EMAIL = "hello@madebyoddwell.com"
+EMAIL = "emily@madebyoddwell.com"
 IG = "https://www.instagram.com/madebyoddwell/"
 LEGAL_NAME = "Oddwell"          # TODO: the LLC's legal name for the footer and legal pages
 TODAY = "2026-12-03"

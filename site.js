@@ -11,7 +11,7 @@ var ODDWELL = {
   web3formsKey: "",
 
   // Used when the tools above aren't connected yet: the form opens an email draft instead.
-  inquiryEmail: "hello@madebyoddwell.com"
+  inquiryEmail: "emily@madebyoddwell.com"
 };
 
 /* ---------- analytics events (Plausible or GoatCounter, whichever is installed) ---------- */
