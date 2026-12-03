@@ -31,13 +31,16 @@ APPS = [
 APP_COUNT_WORD = "Three"
 
 OFFERS = [
-    {"id": "app-store-ready", "name": "App Store Ready", "price": "$750", "time": "1–2 weeks",
-     "for": "You've built an app. I'll get it ready to launch and found.",
+    {"id": "app-rescue", "name": "App Rescue", "price": "$400", "time": "About 1 week",
+     "for": "You started an app in an AI app builder and got stuck. I'll get it working.",
+     "inc": ["A look at what you've built", "Fixes for what has you stuck", "The missing pieces finished", "Ready to submit to the App Store"]},
+    {"id": "app-store-ready", "name": "App Store Ready", "price": "$500", "time": "1–2 weeks",
+     "for": "Your app works. I'll get it launched and found.",
      "inc": ["App Store listing and keywords", "Screenshots", "Review prompt", "Paywall check", "Submission to App Review"]},
-    {"id": "starter-app", "name": "Starter App", "price": "$3,000", "time": "2–3 weeks", "featured": True,
+    {"id": "starter-app", "name": "Starter App", "price": "$1,500", "time": "2–3 weeks", "featured": True,
      "for": "One great idea, built and launched.",
      "inc": ["One core feature, done well", "Paywall so you can charge", "App Store listing and screenshots", "App Store launch"]},
-    {"id": "custom-app", "name": "Custom App", "price": "$6,000", "time": "Quoted per project",
+    {"id": "custom-app", "name": "Custom App", "price": "$3,500", "time": "Quoted per project",
      "for": "A bigger app with more moving parts.",
      "inc": ["More screens and features", "Backend and accounts", "Integrations with other tools", "App Store launch"]},
 ]
@@ -273,7 +276,7 @@ services = f'''<main>
     <div class="wrap">
       <p class="eyebrow label">Services</p>
       <h1>Your app, built and launched <span class="solved">with AI.</span></h1>
-      <p class="lede">Three ways to work together, with clear starting prices. Every project begins with a short plan, so you know exactly what you're getting before any work starts.</p>
+      <p class="lede">Four ways to work together, with clear starting prices. Stuck in an AI app builder? Start with App Rescue. Every project begins with a short plan, so you know exactly what you're getting before any work starts.</p>
     </div>
   </section>
 
@@ -323,7 +326,7 @@ services = f'''<main>
   </section>
 </main>'''
 page("/services/", "App Development Services: Build and Launch Your iOS App | Oddwell",
-     "App Store Ready from $750, Starter App from $3,000, Custom App from $6,000. Oddwell builds and launches iOS apps with AI, and your app lives in your own Apple Developer account.",
+     "App Rescue from $400, App Store Ready from $500, Starter App from $1,500, Custom App from $3,500. Oddwell builds and launches iOS apps with AI, and your app lives in your own Apple Developer account.",
      services, current="services",
      schema=[{"@type": "Service", "name": o["name"], "provider": {"@id": SITE + "/#org"},
               "description": o["for"] + " Includes: " + ", ".join(o["inc"]) + ".",
@@ -407,7 +410,7 @@ start = f'''<main>
             </div>
             <div class="field">
               <label for="f-budget">Budget range</label>
-              <select id="f-budget" name="budget" required><option value="">Choose one</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$6,000</option><option>$6,000–$10,000</option><option>$10,000+</option><option>Not sure yet</option></select>
+              <select id="f-budget" name="budget" required><option value="">Choose one</option><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$3,500</option><option>$3,500–$6,000</option><option>$6,000+</option><option>Not sure yet</option></select>
             </div>
           </div>
           <div class="field"><label for="f-notes">Anything else? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><textarea id="f-notes" name="notes" style="min-height:90px"></textarea></div>
