@@ -3,9 +3,9 @@
    ========================================================= */
 var ODDWELL = {
   // Kit form IDs (Kit > Grow > Landing Pages & Forms > your form > the number in its URL).
-  // In Kit, set each form to add its tag automatically.
-  kitWaitlistFormId: "",   // form that adds the tag "launch-kit-waitlist"
-  kitInquiryFormId: "",    // form that adds the tag "client-inquiry"
+  // Kit rules tag these automatically: launch-kit-waitlist and client-inquiry.
+  kitWaitlistFormId: "10280658",   // "Launch Kit waitlist" (sends a confirmation email)
+  kitInquiryFormId: "10280659",    // "Project inquiry" (no confirmation email; fields app_idea, audience, offer, timeline, budget)
 
   // Web3Forms access key (free at web3forms.com). Emails each project inquiry to your inbox.
   web3formsKey: "",
@@ -60,7 +60,7 @@ document.querySelectorAll("form[data-form='waitlist']").forEach(function (form) 
     kitSubscribe(ODDWELL.kitWaitlistFormId, { email_address: email })
       .then(function () {
         track("waitlist_joined");
-        showDone(form, "You're on the list. I'll email you when the kit opens.");
+        showDone(form, "Almost there! Check your inbox and confirm your email to join the waitlist.");
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = "Join the waitlist";
@@ -108,8 +108,9 @@ document.querySelectorAll("form[data-form='inquiry']").forEach(function (form) {
       }));
     }
 
-    if (!jobs.length) {
-      // Nothing connected yet: hand the details to the visitor's email app.
+    if (!ODDWELL.web3formsKey) {
+      // No inbox delivery yet: Kit (if connected) saves the contact, and the visitor's
+      // email app sends the details to you so nothing gets missed.
       window.location.href = "mailto:" + ODDWELL.inquiryEmail +
         "?subject=" + encodeURIComponent("Project inquiry: " + f.name) +
         "&body=" + encodeURIComponent(summary);
