@@ -63,6 +63,9 @@ ANALYTICS = ""
 
 e = html.escape
 
+import hashlib
+ASSET_V = hashlib.md5((open(os.path.join(ROOT, "styles.css"), "rb").read() + open(os.path.join(ROOT, "site.js"), "rb").read())).hexdigest()[:8]
+
 def mark():
     return '<span class="mark" aria-hidden="true">ow.</span>'
 
@@ -112,7 +115,7 @@ written = []
 def page(path, title, description, body, current="", schema=None, og_type="website", scripts=False):
     url = SITE + path
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + (schema or [])}, indent=1, ensure_ascii=False)
-    js = '\n<script src="/site.js" defer></script>' if scripts else ""
+    js = f'\n<script src="/site.js?v={ASSET_V}" defer></script>' if scripts else ""
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -130,7 +133,7 @@ def page(path, title, description, body, current="", schema=None, og_type="websi
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#243126">
 {FONTS}
-<link rel="stylesheet" href="/styles.css">{js}
+<link rel="stylesheet" href="/styles.css?v={ASSET_V}">{js}
 {ANALYTICS}
 <script type="application/ld+json">
 {ld}
@@ -193,14 +196,20 @@ strip = "\n          ".join(
 HOME_WL = waitlist_box("home", 'Rather build it yourself? <span class="solved">Join the waitlist.</span>')
 
 home = f'''<main>
-  <section class="hero-home">
+  <section class="hero">
     <div class="wrap">
-      <p class="eyebrow label">Oddwell · App studio</p>
-      <h1>Oddwell builds and launches iOS apps <span class="solved">with AI.</span></h1>
-      <p class="sub">{APP_COUNT_WORD} apps on the App Store, built by a solo founder.</p>
-      <div class="cta-row">
-        <a class="btn solid" href="/start/">Start a project →</a>
-        <a class="btn ghost" href="/launch-kit/">Join the Launch Kit waitlist</a>
+      <p class="eyebrow label">An independent app studio</p>
+      <div class="wordmark" aria-hidden="true">oddwell.</div>
+      <div class="hero-grid">
+        <p class="tagline">Your Roman empires, <span class="solved">solved.</span></p>
+        <div>
+          <h1 class="seo-h1">Oddwell builds and launches iOS apps <span class="solved">with AI.</span></h1>
+          <p class="lede">{APP_COUNT_WORD} apps on the App Store, and counting. We build apps for clients too, and we're opening the App Launch Kit so you can build your own.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="/start/">Start a project →</a>
+            <a class="btn ghost" href="/launch-kit/">Join the Launch Kit waitlist</a>
+          </div>
+        </div>
       </div>
       <div class="app-strip">
         <span class="label lbl">On the App Store</span>
@@ -242,7 +251,7 @@ home = f'''<main>
   </section>
 </main>'''
 page("/", "Oddwell | iOS Apps Built and Launched With AI",
-     "Oddwell is an app studio run by a solo founder. I build and launch iOS apps with AI for clients, and I'm opening the App Launch Kit so you can build your own.",
+     "Oddwell is an independent app studio. We build and launch iOS apps with AI for clients, and we're opening the App Launch Kit so you can build your own.",
      home, scripts=True, schema=[{"@type": "WebSite", "name": "Oddwell", "url": SITE + "/"}])
 
 # ---------------------------------------------------------------- services
@@ -339,7 +348,7 @@ work = f'''<main>
     <div class="wrap">
       <p class="eyebrow label">Work</p>
       <h1>Apps I've built and <span class="solved">launched.</span></h1>
-      <p class="lede">Every Oddwell app started as an everyday question. These are live on the App Store, built with AI by a solo founder.</p>
+      <p class="lede">Every Oddwell app started as an everyday question. These are live on the App Store, built and launched with AI.</p>
     </div>
   </section>
   <section class="block" style="padding-top:0">
@@ -360,7 +369,7 @@ work = f'''<main>
   </section>
 </main>'''
 page("/work/", "Work: iOS Apps Built With AI by Oddwell",
-     "Wove, Cook Club and Saved by Nell: iOS apps built and launched with AI by Oddwell's solo founder.",
+     "Wove, Cook Club and Saved by Nell: iOS apps built and launched with AI by Oddwell.",
      work, current="work")
 
 # ---------------------------------------------------------------- start
@@ -436,7 +445,7 @@ kit = f'''<main>
     <div class="wrap">
       <p class="eyebrow label">The Oddwell App Launch Kit · Waitlist</p>
       <h1>Build and launch your app with AI. <span class="solved">Step by step.</span></h1>
-      <p class="lede">The Oddwell App Launch Kit is the exact system behind my App Store apps, built with AI by a solo founder working full-time.</p>
+      <p class="lede">The Oddwell App Launch Kit is the exact system behind the Oddwell apps on the App Store, built with AI alongside a full-time job.</p>
       {signup("kit-top")}
       <p class="small-print">Waitlist members get the founding price and first access in January.</p>
     </div>
@@ -538,7 +547,7 @@ about = f'''<main>
   </article>
 </main>'''
 page("/about/", "About Oddwell and Founder Emily Hemphill",
-     "Oddwell is an app studio run by Emily Hemphill, a solo founder who builds and launches iOS apps with AI alongside a full-time job.",
+     "Oddwell is an independent app studio founded by Emily Hemphill. We build and launch iOS apps with AI.",
      about, current="about")
 
 # ---------------------------------------------------------------- legal
