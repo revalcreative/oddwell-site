@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blog: Turning App Ideas Into Real Apps | Oddwell</title>
-<meta name="description" content="Guides for people with app ideas: how to turn an idea into an app, what an app costs to build, AI app builders vs. hiring a developer, and how to validate your idea.">
+<title>Blog: Build and Launch an App With AI | Oddwell</title>
+<meta name="description" content="Guides to building and launching an iOS app with AI: turning an idea into an app, what it costs, choosing how to build, and validating your idea.">
 <link rel="canonical" href="https://madebyoddwell.com/blog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oddwell">
-<meta property="og:title" content="Blog: Turning App Ideas Into Real Apps | Oddwell">
-<meta property="og:description" content="Guides for people with app ideas: how to turn an idea into an app, what an app costs to build, AI app builders vs. hiring a developer, and how to validate your idea.">
+<meta property="og:title" content="Blog: Build and Launch an App With AI | Oddwell">
+<meta property="og:description" content="Guides to building and launching an iOS app with AI: turning an idea into an app, what it costs, choosing how to build, and validating your idea.">
 <meta property="og:url" content="https://madebyoddwell.com/blog/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://madebyoddwell.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#243126">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -27,7 +30,6 @@
    "name": "Oddwell",
    "url": "https://madebyoddwell.com/",
    "email": "hello@madebyoddwell.com",
-   "slogan": "Your Roman empires, solved.",
    "founder": {
     "@type": "Person",
     "name": "Emily Hemphill"
@@ -54,10 +56,12 @@
     <a class="logo" href="/" aria-label="Oddwell home"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/#apps">Our apps</a></li>
-        <li><a href="/build/">Build your app</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/launch-kit/">Launch Kit</a></li>
         <li><a href="/blog/" aria-current="page">Blog</a></li>
-        <li><a class="nav-cta" href="/build/#pricing">Get pricing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a class="nav-cta" href="/start/">Start a project</a></li>
       </ul>
     </nav>
   </div>
@@ -67,8 +71,8 @@
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow label">The Oddwell blog</p>
-      <h1>From idea to <span class="solved">app.</span></h1>
-      <p class="lede">Plain-English guides for people with app ideas: what it costs, how it works, and how to launch something people actually want.</p>
+      <h1>Build an app <span class="solved">with AI.</span></h1>
+      <p class="lede">Honest, specific notes on building and launching iOS apps with AI, from someone doing it with a full-time job.</p>
     </div>
   </section>
   <section class="block" style="padding-top:0">
@@ -85,8 +89,8 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a></li>
         <li><a href="/blog/ai-app-builder-vs-hiring-a-developer/">
-          <span class="meta">Comparisons · 6 min read</span>
-          <div><h2>AI app builder vs. hiring a developer: which is right for your idea?</h2><p>AI tools can now turn a written description into a working app. So do you still need a person? Sometimes yes, sometimes no. Here's how to tell.</p></div>
+          <span class="meta">Comparisons · 7 min read</span>
+          <div><h2>Build your app with AI or hire someone? An honest comparison</h2><p>There are now three realistic ways to get your app built. I've used AI to build my own apps, and I build apps for clients, so here's how I'd choose.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
         </a></li>
         <li><a href="/blog/how-to-validate-an-app-idea/">
@@ -95,15 +99,17 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a></li>
       </ul>
-    </div>
-  </section>
-  <section class="build-band">
-    <div class="wrap">
-      <h2>Have an idea you're ready to build? <span class="solved">Let's talk.</span></h2>
-      <div>
-        <p>A real person, a clear process and a fixed quote. Reach out and tell us what you're dreaming up.</p>
-        <div class="cta-row"><a class="btn cream" href="/build/#pricing">Get pricing →</a><a class="btn on-dark" href="/build/">See the process</a></div>
-      </div>
+      <aside class="waitlist-box" aria-label="Launch Kit waitlist">
+        <p class="label">The App Launch Kit · Opening January</p>
+        <h2>Build and launch your app with AI. <span class="solved">Step by step.</span></h2>
+        <p>The system behind my App Store apps, built with AI. Waitlist members get the founding price and first access.</p>
+        <form class="signup" data-form="waitlist" novalidate>
+          <label for="wl-blog">Email address</label>
+          <input id="wl-blog" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="btn solid" type="submit">Join the waitlist</button>
+        </form>
+        <p class="small-print">No spam. One email when the kit opens, plus the occasional build update. <a href="/launch-kit/">What's inside →</a></p>
+      </aside>
     </div>
   </section>
 </main>
@@ -112,15 +118,18 @@
   <div class="wrap foot">
     <div>
       <a class="logo" href="/"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
-      <p class="small">Your Roman empires, <span class="solved">solved.</span> © 2026 Oddwell.<br>hello@madebyoddwell.com</p>
+      <p class="small">Your Roman empires, <span class="solved">solved.</span><br>© 2026 Oddwell · hello@madebyoddwell.com</p>
     </div>
     <ul>
-      <li><a href="/build/">Build your app</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/start/">Start a project</a></li>
+      <li><a href="/launch-kit/">Launch Kit</a></li>
       <li><a href="/blog/">Blog</a></li>
-      <li><a href="/build/#pricing">Get pricing</a></li>
+      <li><a href="/about/">About</a></li>
       <li><a href="https://www.instagram.com/madebyoddwell/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.instagram.com/woveapp/" target="_blank" rel="noopener">Wove</a></li>
-      <li><a href="https://www.instagram.com/getcookclub/" target="_blank" rel="noopener">Cook Club</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
     </ul>
   </div>
 </footer>

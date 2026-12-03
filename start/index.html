@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start a Project | Oddwell</title>
+<meta name="description" content="Tell Oddwell about your app idea. Share what it does, who it&#x27;s for, your timeline and budget, and get a reply within 2 business days.">
+<link rel="canonical" href="https://madebyoddwell.com/start/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oddwell">
+<meta property="og:title" content="Start a Project | Oddwell">
+<meta property="og:description" content="Tell Oddwell about your app idea. Share what it does, who it&#x27;s for, your timeline and budget, and get a reply within 2 business days.">
+<meta property="og:url" content="https://madebyoddwell.com/start/">
+<meta property="og:image" content="https://madebyoddwell.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#243126">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://madebyoddwell.com/#org",
+   "name": "Oddwell",
+   "url": "https://madebyoddwell.com/",
+   "email": "hello@madebyoddwell.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Emily Hemphill"
+   },
+   "sameAs": [
+    "https://www.instagram.com/madebyoddwell/"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Oddwell home"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/launch-kit/">Launch Kit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a class="nav-cta" href="/start/">Start a project</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow label">Start a project</p>
+      <h1>Tell me about your <span class="solved">app.</span></h1>
+      <p class="lede">A few details help me give you a useful answer. I read every message myself and reply within 2 business days.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap start-grid">
+      <div>
+        <form class="form" data-form="inquiry">
+          <div class="field-row">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <label for="f-app">What does the app do?</label>
+            <span class="hint" id="f-app-hint">A few sentences is perfect. What problem does it solve?</span>
+            <textarea id="f-app" name="app" aria-describedby="f-app-hint" required></textarea>
+          </div>
+          <div class="field"><label for="f-audience">Who is it for?</label><input id="f-audience" name="audience" required></div>
+          <div class="field">
+            <label for="f-offer">Which offer are you interested in?</label>
+            <select id="f-offer" name="offer" required><option value="">Choose one</option><option value="App Store Ready" data-id="app-store-ready">App Store Ready (from $750)</option><option value="Starter App" data-id="starter-app">Starter App (from $3,000)</option><option value="Custom App" data-id="custom-app">Custom App (from $6,000)</option><option value="Not sure yet">Not sure yet</option></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-timeline">Timeline</label>
+              <select id="f-timeline" name="timeline" required><option value="">Choose one</option><option>As soon as possible</option><option>In the next 1–2 months</option><option>In the next 3–6 months</option><option>Just exploring</option></select>
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget range</label>
+              <select id="f-budget" name="budget" required><option value="">Choose one</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$6,000</option><option>$6,000–$10,000</option><option>$10,000+</option><option>Not sure yet</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="f-notes">Anything else? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><textarea id="f-notes" name="notes" style="min-height:90px"></textarea></div>
+          <button class="btn solid" type="submit">Send project details</button>
+        </form>
+      </div>
+      <aside class="start-aside">
+        <h2>What happens next</h2>
+        <ol>
+          <li>I read your details and reply within 2 business days.</li>
+          <li>We talk through the idea and what version one needs.</li>
+          <li>You get a written scope, timeline and price.</li>
+        </ol>
+        <p style="margin:0;color:var(--ink-soft)">Prefer email? Write to <strong style="color:var(--ink)">hello@madebyoddwell.com</strong></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<script>
+  (function () {
+    var id = new URLSearchParams(location.search).get("offer");
+    if (!id) return;
+    var opt = document.querySelector('#f-offer option[data-id="' + id + '"]');
+    if (opt) opt.selected = true;
+  })();
+</script>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="/"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
+      <p class="small">Your Roman empires, <span class="solved">solved.</span><br>© 2026 Oddwell · hello@madebyoddwell.com</p>
+    </div>
+    <ul>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/start/">Start a project</a></li>
+      <li><a href="/launch-kit/">Launch Kit</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="https://www.instagram.com/madebyoddwell/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
