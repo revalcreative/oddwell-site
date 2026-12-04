@@ -212,7 +212,7 @@ home = f'''<main>
       <div class="hero-grid">
         <h1 class="tagline">Your Roman empires, <span class="solved">solved.</span></h1>
         <div>
-          <p class="lede">A curious, creative app studio that turns everyday obsessions into iOS apps, built with AI. It started with what's in your clothes and what's for dinner. Now we help other people bring their ideas to the App Store too.</p>
+          <p class="lede">Some people can't stop thinking about the Roman Empire. We can't stop thinking about what's really in this sweater, or what's for dinner again. So we build apps for those things, with AI. Got a Roman empire of your own? We'll help you build it.</p>
           <div class="cta-row">
             <a class="btn solid" href="/start/">Start a project →</a>
             <a class="btn ghost" href="/launch-kit/">Join the Launch Kit waitlist</a>
