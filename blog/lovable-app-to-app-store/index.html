@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Get a Lovable App on the App Store (an Honest Guide) | Oddwell</title>
+<meta name="description" content="Built your app in Lovable and want it on the iPhone App Store? Why Apple often rejects web apps, your three real options, and what each one takes.">
+<link rel="canonical" href="https://madebyoddwell.com/blog/lovable-app-to-app-store/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oddwell">
+<meta property="og:title" content="How to Get a Lovable App on the App Store (an Honest Guide) | Oddwell">
+<meta property="og:description" content="Built your app in Lovable and want it on the iPhone App Store? Why Apple often rejects web apps, your three real options, and what each one takes.">
+<meta property="og:url" content="https://madebyoddwell.com/blog/lovable-app-to-app-store/">
+<meta property="og:image" content="https://madebyoddwell.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#243126">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/styles.css?v=ecdb061f">
+<script src="/site.js?v=ecdb061f" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://madebyoddwell.com/#org",
+   "name": "Oddwell",
+   "url": "https://madebyoddwell.com/",
+   "email": "emily@madebyoddwell.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Emily Hemphill"
+   },
+   "sameAs": [
+    "https://www.instagram.com/madebyoddwell/"
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "How to get a Lovable app on the App Store",
+   "description": "Built your app in Lovable and want it on the iPhone App Store? Why Apple often rejects web apps, your three real options, and what each one takes.",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-03",
+   "author": {
+    "@type": "Person",
+    "name": "Emily Hemphill"
+   },
+   "publisher": {
+    "@id": "https://madebyoddwell.com/#org"
+   },
+   "mainEntityOfPage": "https://madebyoddwell.com/blog/lovable-app-to-app-store/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Oddwell home"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/launch-kit/">Launch Kit</a></li>
+        <li><a href="/blog/" aria-current="page">Blog</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a class="nav-cta" href="/start/">Start a project</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="article">
+    <div class="wrap">
+      <p class="crumbs"><a href="/blog/">Blog</a> / AI app builders</p>
+      <h1>How to get a Lovable app on the App Store</h1>
+      <p class="lede">Lovable is a fast way to build something that works. Getting it onto the iPhone App Store is a different job, and it helps to know why before you start.</p>
+      <div class="byline"><span class="mark" aria-hidden="true">ow.</span><span>By Emily Hemphill, founder of Oddwell · <time datetime="2026-12-04">December 4, 2026</time> · 7 min read</span></div>
+      <div class="prose">
+<p>If you've built an app in Lovable, you've probably hit this moment: it works in the browser, people like it, and now you want it on the App Store. Then you find out there's no “publish to iPhone” button. This guide explains why, what your real options are, and how to pick one.</p>
+
+<h2>Why a Lovable app isn't an iPhone app yet</h2>
+<p>Lovable builds <strong>web apps</strong>. Your app runs in a browser, the same way a website does. An App Store app is a different kind of software: it's installed on the phone, it's built with Apple's tools, and it goes through Apple's review before anyone can download it.</p>
+<p>That doesn't mean your work is wasted. Your screens, your logic and your backend (often Supabase in a Lovable project) are the hard part, and most of it can be reused. It just needs a path from “web app” to “iPhone app.”</p>
+
+<h2>The catch: Apple doesn't want websites in a box</h2>
+<p>The quickest-sounding fix is to put your web app inside a thin iPhone “shell” and submit it. Apple's App Review Guidelines specifically push back on this. Guideline 4.2, Minimum Functionality, says an app should offer more than a repackaged website. Apps that are basically a browser window around a site are a common rejection.</p>
+<p>So the question isn't just “how do I package it?” It's “how do I make it feel like a real iPhone app?”</p>
+
+<h2>Your three real options</h2>
+
+<h3>1. Wrap it, and add real iPhone features</h3>
+<p>Tools like Capacitor let your existing web code run inside a native iPhone app. On its own, that's the website-in-a-box approach Apple dislikes. It can work when you add features that only make sense on a phone, such as push notifications, offline access, the camera, sharing to other apps or home-screen widgets, and make the screens feel native.</p>
+<ul>
+  <li><strong>Best for:</strong> apps that already work well on a phone screen</li>
+  <li><strong>Watch out for:</strong> slow loading, web-style menus and anything that feels like a browser</li>
+</ul>
+
+<h3>2. Rebuild the app for iPhone, keep the backend</h3>
+<p>Rebuild the screens as a true iPhone app, and keep your existing database, accounts and logic. Your Lovable version becomes the blueprint: the features are proven, so the rebuild goes much faster than starting from scratch.</p>
+<ul>
+  <li><strong>Best for:</strong> apps people will open every day, or anything that needs to feel polished</li>
+  <li><strong>Watch out for:</strong> it's more work up front, but it's the most reliable way through App Review</li>
+</ul>
+
+<h3>3. Stay on the web for now</h3>
+<p>You can also skip the App Store. A web app can be saved to the iPhone home screen, and you can keep charging through your website. If you're still testing whether people want the idea, this is often the smartest move. You can go native once you know it's working.</p>
+
+<h2>What you need no matter which path you choose</h2>
+<ul>
+  <li><strong>An Apple Developer Program membership.</strong> It costs $99 per year, and the app should be in your own account so you own it.</li>
+  <li><strong>A Mac with Xcode</strong>, or someone who has one, to build and submit the app.</li>
+  <li><strong>A privacy policy</strong> at a public web address.</li>
+  <li><strong>A way to delete accounts</strong> inside the app, if people can sign up.</li>
+  <li><strong>Apple's in-app purchase</strong> for digital subscriptions or upgrades sold inside the app, instead of your own checkout.</li>
+  <li><strong>A demo login</strong> for Apple's reviewer, if your app needs an account.</li>
+  <li><strong>App Store screenshots, a description and keywords</strong>, so people can actually find it.</li>
+</ul>
+
+<h2>How to choose</h2>
+<ul>
+  <li><strong>Still testing the idea?</strong> Stay on the web and keep learning.</li>
+  <li><strong>People already use it on their phones?</strong> Wrapping with real iPhone features may be enough.</li>
+  <li><strong>It's a core product people will use every day?</strong> Rebuild for iPhone and keep your backend.</li>
+</ul>
+<p>Before deciding, open your app on your phone and use it for a day. Anything that feels slow, cramped or “webby” is what Apple's reviewer will notice too.</p>
+
+<h2>Want help getting it there?</h2>
+<p>This is exactly what <a href="/services/#app-rescue">App Rescue</a> is for. I look at what you've built in Lovable, tell you which path makes sense, and give you a written plan and price before any work starts. If you'd rather do it yourself, the <a href="/launch-kit/">App Launch Kit</a> walks through the App Store side step by step.</p>
+      </div>
+      <aside class="waitlist-box" aria-label="Launch Kit waitlist">
+        <p class="label">The App Launch Kit · Opening January</p>
+        <h2>Build and launch your app with AI. <span class="solved">Step by step.</span></h2>
+        <p>The system behind my App Store apps, built with AI. Waitlist members get the founding price and first access.</p>
+        <form class="signup" data-form="waitlist" novalidate>
+          <label for="wl-post">Email address</label>
+          <input id="wl-post" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="btn solid" type="submit">Join the waitlist</button>
+        </form>
+        <p class="small-print">No spam. One email when the kit opens, plus the occasional build update. <a href="/launch-kit/">What's inside →</a></p>
+      </aside>
+      <nav class="related" aria-label="More articles"><h2>Read next</h2><ul><li><a href="/blog/why-apple-rejects-ai-built-apps/">Why Apple rejects AI-built apps, and how to get yours approved →</a></li><li><a href="/services/">Want it built for you? See services →</a></li></ul></nav>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="/"><span class="mark" aria-hidden="true">ow.</span><span class="wordmark-sm">oddwell.</span></a>
+      <p class="small">Your Roman empires, <span class="solved">solved.</span><br>© 2026 Oddwell · emily@madebyoddwell.com</p>
+    </div>
+    <ul>
+      <li><a href="/work/">Work</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/start/">Start a project</a></li>
+      <li><a href="/launch-kit/">Launch Kit</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="https://www.instagram.com/madebyoddwell/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

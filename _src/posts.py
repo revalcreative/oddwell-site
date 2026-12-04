@@ -1,5 +1,129 @@
 POSTS = [
 {
+"slug": "lovable-app-to-app-store",
+"date": "2026-12-04",
+"title": "How to Get a Lovable App on the App Store (an Honest Guide)",
+"h1": "How to get a Lovable app on the App Store",
+"meta": "Built your app in Lovable and want it on the iPhone App Store? Why Apple often rejects web apps, your three real options, and what each one takes.",
+"category": "AI app builders",
+"minutes": 7,
+"lede": "Lovable is a fast way to build something that works. Getting it onto the iPhone App Store is a different job, and it helps to know why before you start.",
+"body": """
+<p>If you've built an app in Lovable, you've probably hit this moment: it works in the browser, people like it, and now you want it on the App Store. Then you find out there's no “publish to iPhone” button. This guide explains why, what your real options are, and how to pick one.</p>
+
+<h2>Why a Lovable app isn't an iPhone app yet</h2>
+<p>Lovable builds <strong>web apps</strong>. Your app runs in a browser, the same way a website does. An App Store app is a different kind of software: it's installed on the phone, it's built with Apple's tools, and it goes through Apple's review before anyone can download it.</p>
+<p>That doesn't mean your work is wasted. Your screens, your logic and your backend (often Supabase in a Lovable project) are the hard part, and most of it can be reused. It just needs a path from “web app” to “iPhone app.”</p>
+
+<h2>The catch: Apple doesn't want websites in a box</h2>
+<p>The quickest-sounding fix is to put your web app inside a thin iPhone “shell” and submit it. Apple's App Review Guidelines specifically push back on this. Guideline 4.2, Minimum Functionality, says an app should offer more than a repackaged website. Apps that are basically a browser window around a site are a common rejection.</p>
+<p>So the question isn't just “how do I package it?” It's “how do I make it feel like a real iPhone app?”</p>
+
+<h2>Your three real options</h2>
+
+<h3>1. Wrap it, and add real iPhone features</h3>
+<p>Tools like Capacitor let your existing web code run inside a native iPhone app. On its own, that's the website-in-a-box approach Apple dislikes. It can work when you add features that only make sense on a phone, such as push notifications, offline access, the camera, sharing to other apps or home-screen widgets, and make the screens feel native.</p>
+<ul>
+  <li><strong>Best for:</strong> apps that already work well on a phone screen</li>
+  <li><strong>Watch out for:</strong> slow loading, web-style menus and anything that feels like a browser</li>
+</ul>
+
+<h3>2. Rebuild the app for iPhone, keep the backend</h3>
+<p>Rebuild the screens as a true iPhone app, and keep your existing database, accounts and logic. Your Lovable version becomes the blueprint: the features are proven, so the rebuild goes much faster than starting from scratch.</p>
+<ul>
+  <li><strong>Best for:</strong> apps people will open every day, or anything that needs to feel polished</li>
+  <li><strong>Watch out for:</strong> it's more work up front, but it's the most reliable way through App Review</li>
+</ul>
+
+<h3>3. Stay on the web for now</h3>
+<p>You can also skip the App Store. A web app can be saved to the iPhone home screen, and you can keep charging through your website. If you're still testing whether people want the idea, this is often the smartest move. You can go native once you know it's working.</p>
+
+<h2>What you need no matter which path you choose</h2>
+<ul>
+  <li><strong>An Apple Developer Program membership.</strong> It costs $99 per year, and the app should be in your own account so you own it.</li>
+  <li><strong>A Mac with Xcode</strong>, or someone who has one, to build and submit the app.</li>
+  <li><strong>A privacy policy</strong> at a public web address.</li>
+  <li><strong>A way to delete accounts</strong> inside the app, if people can sign up.</li>
+  <li><strong>Apple's in-app purchase</strong> for digital subscriptions or upgrades sold inside the app, instead of your own checkout.</li>
+  <li><strong>A demo login</strong> for Apple's reviewer, if your app needs an account.</li>
+  <li><strong>App Store screenshots, a description and keywords</strong>, so people can actually find it.</li>
+</ul>
+
+<h2>How to choose</h2>
+<ul>
+  <li><strong>Still testing the idea?</strong> Stay on the web and keep learning.</li>
+  <li><strong>People already use it on their phones?</strong> Wrapping with real iPhone features may be enough.</li>
+  <li><strong>It's a core product people will use every day?</strong> Rebuild for iPhone and keep your backend.</li>
+</ul>
+<p>Before deciding, open your app on your phone and use it for a day. Anything that feels slow, cramped or “webby” is what Apple's reviewer will notice too.</p>
+
+<h2>Want help getting it there?</h2>
+<p>This is exactly what <a href="/services/#app-rescue">App Rescue</a> is for. I look at what you've built in Lovable, tell you which path makes sense, and give you a written plan and price before any work starts. If you'd rather do it yourself, the <a href="/launch-kit/">App Launch Kit</a> walks through the App Store side step by step.</p>
+""",
+},
+{
+"slug": "why-apple-rejects-ai-built-apps",
+"date": "2026-12-04",
+"title": "Why Apple Rejects AI-Built Apps (and How to Get Yours Approved)",
+"h1": "Why Apple rejects AI-built apps, and how to get yours approved",
+"meta": "Built your app with Lovable, Rork or another AI tool and got rejected by App Review? The most common reasons Apple says no, and how to fix each one before you resubmit.",
+"category": "AI app builders",
+"minutes": 8,
+"lede": "AI tools can build an app in a weekend. Apple's reviewers don't care how fast it was built. They care whether it works, follows the rules and feels finished.",
+"body": """
+<p>Getting rejected by App Review is frustrating, especially when the app works fine on your phone. The good news: most rejections come from a short list of reasons, and nearly all of them are fixable. Here are the ones that catch AI-built apps most often, with the guideline Apple will usually point to.</p>
+
+<h2>1. It's a website in a box (Guideline 4.2)</h2>
+<p>If your app is mostly a web page inside an iPhone app, Apple may reject it for “minimum functionality.” This hits apps from web-first builders like Lovable hardest.</p>
+<p><strong>The fix:</strong> make it feel like a real iPhone app. Add features that only make sense on a phone, like notifications, offline access or the camera, and make navigation feel native. Sometimes rebuilding the screens for iPhone is the faster path. I wrote more about this in <a href="/blog/lovable-app-to-app-store/">how to get a Lovable app on the App Store</a>.</p>
+
+<h2>2. It crashes, or something doesn't work (Guideline 2.1)</h2>
+<p>Reviewers tap around your app. If a button does nothing, a screen is empty or the app crashes, it's rejected for not being complete. AI-generated code often works on the “happy path” and breaks on the edges: no internet, a new user with no data, a very long name.</p>
+<p><strong>The fix:</strong> test like a stranger. Delete the app, reinstall it, sign up as a brand-new user, turn on airplane mode and try everything. Remove any “coming soon” buttons and placeholder text.</p>
+
+<h2>3. The reviewer can't get in</h2>
+<p>If your app needs an account and you didn't give Apple a way in, they can't review it.</p>
+<p><strong>The fix:</strong> in App Store Connect, add a working demo login in the App Review notes, and make sure it doesn't expire or need a code sent to your phone.</p>
+
+<h2>4. Missing privacy basics (Guideline 5.1)</h2>
+<p>Apple is strict about privacy. Common misses:</p>
+<ul>
+  <li>No privacy policy link, or one that doesn't load</li>
+  <li>Privacy “nutrition labels” in App Store Connect that don't match what the app collects</li>
+  <li>No way to delete an account inside the app, if people can create one</li>
+  <li>Asking for camera, location or contacts access without a clear reason on the prompt</li>
+</ul>
+<p><strong>The fix:</strong> publish a real privacy policy, fill in the privacy details honestly, add “delete account” in settings, and write a plain explanation for every permission you ask for.</p>
+
+<h2>5. Payments go around Apple (Guideline 3.1.1)</h2>
+<p>If you sell digital things inside the app, like subscriptions, premium features or credits, Apple generally requires its own in-app purchase system. AI builders often wire up a regular web checkout, which can get you rejected.</p>
+<p><strong>The fix:</strong> use in-app purchases for digital content and subscriptions. Physical goods and real-world services, like a meal kit or a haircut, can use a regular checkout.</p>
+
+<h2>6. Social login without a private option (Guideline 4.8)</h2>
+<p>If your app lets people sign in with Google or Facebook, Apple expects you to also offer a login option that protects privacy, and Sign in with Apple is the usual answer.</p>
+<p><strong>The fix:</strong> add Sign in with Apple next to your other login buttons.</p>
+
+<h2>7. Screenshots and description don't match the app (Guideline 2.3)</h2>
+<p>Mockups of features that don't exist yet, screenshots from a different version, or a description that promises more than the app does will all get flagged.</p>
+<p><strong>The fix:</strong> use real screenshots from the version you're submitting, and describe only what's in it today.</p>
+
+<h2>8. It's too similar to other apps (Guideline 4.3)</h2>
+<p>Apple rejects apps that feel like copies of what's already in the store. Generic templates, like one more to-do list or one more AI chat app, are at risk.</p>
+<p><strong>The fix:</strong> make it obvious what's different, in the app and in your description. A specific audience and a specific problem go a long way.</p>
+
+<h2>What to do after a rejection</h2>
+<ol>
+  <li><strong>Read the message carefully.</strong> Apple names the guideline. Look it up in the App Review Guidelines.</li>
+  <li><strong>Fix the actual issue</strong>, not just the one screen they mentioned. Reviewers often stop at the first problem they find.</li>
+  <li><strong>Reply in Resolution Center</strong> explaining what you changed. Be short and polite.</li>
+  <li><strong>If you think they're wrong,</strong> you can ask for clarification or appeal. It's worth it when you're confident you meet the guideline.</li>
+</ol>
+
+<h2>Stuck in a rejection loop?</h2>
+<p>That's what <a href="/services/#app-rescue">App Rescue</a> is for. I look at your app and the rejection, fix what's blocking it, and get it ready to resubmit, whether you built it in Lovable, Rork or something else. If your app already works and just needs the App Store side done right, see <a href="/services/#app-store-ready">App Store Ready</a>.</p>
+""",
+},
+{
 "slug": "how-to-turn-an-app-idea-into-a-real-app",
 "title": "How to Turn an App Idea Into a Real App (Even If You Can't Code)",
 "h1": "How to turn an app idea into a real app, even if you can't code",
