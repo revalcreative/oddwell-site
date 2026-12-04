@@ -244,7 +244,7 @@ home = f'''<main>
       </div>
       <div class="how">
         <div><span class="n">01</span><h3>Plan</h3><p>We pin down the one thing your app has to do well, who it's for and how it will make money. You get a clear scope and price before anything is built.</p></div>
-        <div><span class="n">02</span><h3>Build</h3><p>I build the app with AI-assisted tools, and you test it on your own phone as it comes together.</p></div>
+        <div><span class="n">02</span><h3>Build</h3><p>I build it, and you test it on your own phone as it comes together. Nothing ships until it actually works.</p></div>
         <div><span class="n">03</span><h3>Launch</h3><p>Listing, keywords, screenshots and App Review, handled. Your app goes live in your own Apple Developer account.</p></div>
       </div>
       <div class="cta-row" style="margin-top:28px"><a class="btn solid" href="/services/">See services and prices →</a></div>
@@ -261,7 +261,7 @@ home = f'''<main>
     <div class="wrap">
       <div class="sec-head">
         <h2>From the blog</h2>
-        <p>Honest notes on building and launching apps with AI.</p>
+        <p>Honest notes on turning an idea into a real app.</p>
       </div>
       {post_list(POSTS[:3])}
       <p style="margin-top:24px"><a class="btn ghost" href="/blog/">All articles →</a></p>
@@ -290,8 +290,8 @@ services = f'''<main>
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow label">Services</p>
-      <h1>Your app, built and launched <span class="solved">with AI.</span></h1>
-      <p class="lede">Four ways to work together, with clear starting prices. Stuck in an AI app builder? Start with App Rescue. Every project begins with a short plan, so you know exactly what you're getting before any work starts.</p>
+      <h1>Your app, built and <span class="solved">launched.</span></h1>
+      <p class="lede">Four ways to work together, with clear starting prices. AI keeps the work fast and affordable, and I make sure your app actually works and gets approved. Stuck in an AI app builder? Start with App Rescue.</p>
     </div>
   </section>
 
@@ -312,7 +312,7 @@ services = f'''<main>
       <div class="sec-head"><h2>How a project runs</h2><p>Plan, build, launch. You see progress the whole way.</p></div>
       <div class="how">
         <div><span class="n">01</span><h3>Plan</h3><p>You fill in the project form. I reply within 2 business days, we talk it through, and you get a written scope and price.</p></div>
-        <div><span class="n">02</span><h3>Build</h3><p>I build with AI-assisted tools and send test versions to your phone, so you can give feedback early.</p></div>
+        <div><span class="n">02</span><h3>Build</h3><p>I build quickly and send test versions to your phone, so you can give feedback early.</p></div>
         <div><span class="n">03</span><h3>Launch</h3><p>I prepare your listing, keywords and screenshots, submit to App Review, and stay with you through launch.</p></div>
       </div>
     </div>
@@ -367,7 +367,7 @@ work = f'''<main>
     <div class="wrap">
       <p class="eyebrow label">Work</p>
       <h1>Apps I've built and <span class="solved">launched.</span></h1>
-      <p class="lede">Every Oddwell app started as an everyday question. These are live on the App Store, built and launched with AI.</p>
+      <p class="lede">Every Oddwell app started as an everyday question. Here's what we've made so far.</p>
     </div>
   </section>
   <section class="block" style="padding-top:0">
