@@ -8,7 +8,7 @@ var ODDWELL = {
   kitInquiryFormId: "10280659",    // "Project inquiry" (no confirmation email; fields app_idea, audience, offer, timeline, budget)
 
   // Web3Forms access key (free at web3forms.com). Emails each project inquiry to your inbox.
-  web3formsKey: "",
+  web3formsKey: "4a9295fc-34b4-44ec-a129-fe75a70b0e4b",
 
   // Used when the tools above aren't connected yet: the form opens an email draft instead.
   inquiryEmail: "emily@madebyoddwell.com"
