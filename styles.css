@@ -509,3 +509,6 @@ footer { border-top: 1.5px solid var(--ink); padding-block: 36px 48px; }
 .hero .app-strip { margin-top: clamp(32px, 4vw, 48px); }
 
 [hidden] { display: none !important; }
+.app-strip.home-strip { margin-block: clamp(28px, 4vw, 44px); }
+.app-icon.img { object-fit: cover; padding: 0; background: var(--paper); box-shadow: 0 0 0 1px rgba(36,49,38,.12); }
+.app-chip em { font-style: normal; font-weight: 400; color: var(--ink-soft); }

@@ -18,17 +18,19 @@ POST_DATE = "2026-12-01"
 # ---------------------------------------------------------------- apps
 # store: App Store URL, or "" while it's missing
 APPS = [
-    {"key": "wove", "name": "Wove", "letter": "W", "store": "",
+    {"key": "wove", "name": "Wove", "letter": "W", "icon": "/img/apps/wove.jpg", "live": True,
+     "store": "https://apps.apple.com/us/app/wove-score/id6755356871",
      "line": "Decodes fabric labels so you can shop with intention.",
      "promise": "Know what's in your clothes."},
-    {"key": "cook", "name": "Cook Club", "letter": "C", "store": "",
+    {"key": "cook", "name": "Cook Club", "letter": "C", "icon": "/img/apps/cook.jpg", "live": True,
+     "store": "https://apps.apple.com/us/app/cook-club-meal-planner-list/id6829914322",
      "line": "Takes the deciding out of weeknight dinners.",
      "promise": "Less “what's for dinner?” More dinner."},
-    {"key": "nell", "name": "Saved by Nell", "letter": "N", "store": "",
+    {"key": "nell", "name": "Saved by Nell", "letter": "N", "live": False, "store": "",
      "line": "One-line description coming soon.",   # TODO: Emily to send
      "promise": "Coming soon."},
 ]
-APP_COUNT_WORD = "Three"
+APP_COUNT_WORD = "Two"
 
 OFFERS = [
     {"id": "app-rescue", "name": "App Rescue", "price": "$400", "time": "About 1 week",
@@ -115,7 +117,9 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Oddwell", "url":
 
 written = []
 
-def page(path, title, description, body, current="", schema=None, og_type="website", scripts=False):
+ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex">'
+
+def page(path, title, description, body, current="", schema=None, og_type="website", scripts=False, noindex=False):
     url = SITE + path
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG] + (schema or [])}, indent=1, ensure_ascii=False)
     js = f'\n<script src="/site.js?v={ASSET_V}" defer></script>' if scripts else ""
@@ -125,7 +129,7 @@ def page(path, title, description, body, current="", schema=None, og_type="websi
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
-<meta name="description" content="{e(description)}">
+<meta name="description" content="{e(description)}">{ROBOTS_NOINDEX if noindex else ""}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Oddwell">
@@ -177,6 +181,8 @@ def waitlist_box(id_suffix, heading="Build and launch your app with AI. <span cl
       </aside>'''
 
 def app_icon(a, size=""):
+    if a.get("icon"):
+        return f'<img class="app-icon img {size}" src="{a["icon"]}" alt="" width="64" height="64" loading="lazy">'
     return f'<span class="app-icon i-{a["key"]} {size}" aria-hidden="true">{a["letter"]}</span>'
 
 def cap(s):
@@ -194,7 +200,7 @@ def post_list(posts):
 
 # ---------------------------------------------------------------- home
 strip = "\n          ".join(
-    f'<a class="app-chip" href="/work/#{a["key"]}">{app_icon(a)}<span>{a["name"]}</span></a>' for a in APPS)
+    f'<a class="app-chip" href="/work/#{a["key"]}">{app_icon(a)}<span>{a["name"]}{"" if a.get("live") else " <em>(coming soon)</em>"}</span></a>' for a in APPS)
 
 HOME_WL = waitlist_box("home", 'Rather build it yourself? <span class="solved">Join the waitlist.</span>')
 
@@ -204,22 +210,31 @@ home = f'''<main>
       <p class="eyebrow label">An independent app studio</p>
       <div class="wordmark" aria-hidden="true">oddwell.</div>
       <div class="hero-grid">
-        <p class="tagline">Your Roman empires, <span class="solved">solved.</span></p>
+        <h1 class="tagline">Your Roman empires, <span class="solved">solved.</span></h1>
         <div>
-          <h1 class="seo-h1">Oddwell builds and launches iOS apps <span class="solved">with AI.</span></h1>
-          <p class="lede">{APP_COUNT_WORD} apps on the App Store, and counting. We build apps for clients too, and we're opening the App Launch Kit so you can build your own.</p>
+          <p class="lede">A curious, creative app studio that turns everyday obsessions into iOS apps, built with AI. It started with what's in your clothes and what's for dinner. Now we help other people bring their ideas to the App Store too.</p>
           <div class="cta-row">
             <a class="btn solid" href="/start/">Start a project →</a>
             <a class="btn ghost" href="/launch-kit/">Join the Launch Kit waitlist</a>
           </div>
         </div>
       </div>
-      <div class="app-strip">
-        <span class="label lbl">On the App Store</span>
-          {strip}
-      </div>
     </div>
   </section>
+
+  <div class="ticker" aria-label="Everyday questions behind our apps">
+    <div class="ticker-track">
+      <ul><li>What is this sweater actually made of?</li><li>What are we eating tonight?</li><li>Where did I save that newborn sleep post?</li><li>Is linen worth it?</li><li>Why is deciding dinner harder than making it?</li><li>Does expensive mean natural fibers?</li><li>What should we build next?</li></ul>
+      <ul aria-hidden="true"><li>What is this sweater actually made of?</li><li>What are we eating tonight?</li><li>Where did I save that newborn sleep post?</li><li>Is linen worth it?</li><li>Why is deciding dinner harder than making it?</li><li>Does expensive mean natural fibers?</li><li>What should we build next?</li></ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app-strip home-strip">
+      <span class="label lbl">Our apps</span>
+      {strip}
+    </div>
+  </div>
 
   <section class="block" style="padding-top:0">
     <div class="wrap">
@@ -336,10 +351,11 @@ page("/services/", "App Development Services: Build and Launch Your iOS App | Od
 
 # ---------------------------------------------------------------- work
 def work_card(a, n):
+    status = '<span class="status live">On the App Store</span>' if a.get("live") else '<span class="status">Coming soon</span>'
     store = (f'<a class="store" href="{a["store"]}" target="_blank" rel="noopener"> View on the App Store</a>'
              if a["store"] else '<span class="store pending">App Store link coming soon</span>')
     return f'''        <article class="tag {a["key"] if a["key"] != "nell" else "faith"}" id="{a["key"]}">
-          <div class="tag-top"><span class="num">No. {n:03d}</span><span class="status live">On the App Store</span></div>
+          <div class="tag-top"><span class="num">No. {n:03d}</span>{status}</div>
           <div class="tag-head">{app_icon(a, "lg")}<h3>{a["name"]}</h3></div>
           <p class="promise">{a["promise"]}</p>
           <p style="margin:0">{a["line"]}</p>
@@ -643,6 +659,20 @@ page("/404.html", "Page not found | Oddwell", "This page could not be found.", '
     </div>
   </section>
 </main>''')
+
+# ---------------------------------------------------------------- waitlist confirmed (Kit redirects here)
+page("/youre-in/", "You're In | Oddwell App Launch Kit", "You're confirmed on the Oddwell App Launch Kit waitlist.", f'''<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow label">App Launch Kit waitlist</p>
+      <h1>You're <span class="solved">in.</span></h1>
+      <p class="lede">Thanks for confirming. You're on the App Launch Kit waitlist, and I'll email you the day it opens with first access and the founding price.</p>
+      <p class="lede">While you wait, the blog covers how to turn an idea into a real app, what it costs and how to tell if your idea is worth building.</p>
+      <div class="cta-row"><a class="btn solid" href="/blog/">Read the blog →</a><a class="btn ghost" href="/work/">See the Oddwell apps</a></div>
+      <p class="lede" style="font-size:1rem">Say hi on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>, or just reply to any email from me.</p>
+    </div>
+  </section>
+</main>''', noindex=True)
 
 # ---------------------------------------------------------------- sitemap + robots
 urls = ["/", "/work/", "/services/", "/start/", "/launch-kit/", "/blog/", "/about/", "/privacy/", "/terms/"] + \
