@@ -34,7 +34,7 @@ APP_COUNT_WORD = "Two"
 
 OFFERS = [
     {"id": "app-rescue", "name": "App Rescue", "price": "$400", "time": "About 1 week",
-     "for": "You started an app in an AI app builder and got stuck. I'll get it working.",
+     "for": "You started an app in Lovable, Rork or another AI app builder and got stuck. I'll get it working.",
      "inc": ["A look at what you've built", "Fixes for what has you stuck", "The missing pieces finished", "Ready to submit to the App Store"]},
     {"id": "app-store-ready", "name": "App Store Ready", "price": "$500", "time": "1–2 weeks",
      "for": "Your app works. I'll get it launched and found.",
@@ -291,7 +291,7 @@ services = f'''<main>
     <div class="wrap">
       <p class="eyebrow label">Services</p>
       <h1>Your app, built and <span class="solved">launched.</span></h1>
-      <p class="lede">Four ways to work together, with clear starting prices. AI keeps the work fast and affordable, and I make sure your app actually works and gets approved. Stuck in an AI app builder? Start with App Rescue.</p>
+      <p class="lede">Four ways to work together, with clear starting prices. AI keeps the work fast and affordable, and I make sure your app actually works and gets approved. Stuck in Lovable, Rork or another AI app builder? Start with App Rescue.</p>
     </div>
   </section>
 
@@ -325,6 +325,7 @@ services = f'''<main>
       <details><summary>What does “from” mean in the price?</summary><p>It's the starting price for that type of project. Your exact price depends on what your app needs, and you'll have it in writing before any work starts.</p></details>
       <details><summary>Do you build for Android?</summary><p>Oddwell focuses on iOS apps for iPhone. If you need Android too, mention it on the project form and we'll talk about options.</p></details>
       <details><summary>I already built an app with AI. Can you help me launch it?</summary><p>Yes. That's exactly what App Store Ready is for: listing, keywords, screenshots, a review prompt, a paywall check and submission.</p></details>
+      <details><summary>I built my app in Lovable. Can you get it on the App Store?</summary><p>Often, yes. Lovable builds web apps, and Apple usually rejects apps that are just a website inside an app. So I look at what you've built and tell you the best path: turn it into a real iPhone app with the features Apple expects, or rebuild its core for iPhone. Either way, you get the plan and price before any work starts. App Rescue is the place to start.</p></details>
       <details><summary>Who owns the app?</summary><p>You do. By default your app lives in your own Apple Developer account. If you'd rather not run an account, Oddwell can host it under ours for a monthly fee.</p></details>
       </div>
     </div>

@@ -102,7 +102,7 @@ POSTS = [
 "slug": "ai-app-builder-vs-hiring-a-developer",
 "title": "Build Your App With AI or Hire Someone? An Honest Comparison",
 "h1": "Build your app with AI or hire someone? An honest comparison",
-"meta": "AI app builders like Rork, building it yourself with AI coding tools, or hiring a developer: an honest look at the cost, time and trade-offs of each way to build your first app.",
+"meta": "AI app builders like Rork and Lovable, building it yourself with AI coding tools, or hiring a developer: an honest look at the cost, time and trade-offs of each way to build your first app.",
 "category": "Comparisons",
 "minutes": 7,
 "lede": "There are now three realistic ways to get your app built. I've used AI to build my own apps, and I build apps for clients, so here's how I'd choose.",
@@ -110,7 +110,7 @@ POSTS = [
 <p>A few years ago, getting an app built meant hiring a developer or learning to code. Now you can describe an idea and watch AI build something. That's genuinely exciting. It's also left a lot of people with half-finished apps they don't know how to launch. The trick is picking the path that fits your idea, your budget and your time.</p>
 
 <h2>Path 1: An all-in-one AI app builder</h2>
-<p>Tools like <strong>Rork</strong> let you describe an app in plain English and generate a working mobile app you keep editing by chatting. They're usually priced as a monthly subscription. Tools like <strong>MadeThis</strong> go further and pitch an AI “co-founder” that sets up a whole online business from a chat.</p>
+<p>Tools like <strong>Rork</strong> let you describe an app in plain English and generate a working mobile app you keep editing by chatting. They're usually priced as a monthly subscription. <strong>Lovable</strong> works the same way for web apps, which run in a browser instead of as an iPhone app. Tools like <strong>MadeThis</strong> go further and pitch an AI “co-founder” that sets up a whole online business from a chat.</p>
 <p><strong>Great for:</strong> seeing an idea on a screen in an afternoon, and showing people what you mean.</p>
 <p><strong>Watch out for:</strong> the last 20% (edge cases, small-screen layouts, sign-in problems), App Store review, and costs that grow with how much you chat.</p>
 
