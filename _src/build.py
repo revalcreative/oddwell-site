@@ -27,8 +27,8 @@ APPS = [
      "line": "Takes the deciding out of weeknight dinners.",
      "promise": "Less “what's for dinner?” More dinner."},
     {"key": "nell", "name": "Saved by Nell", "letter": "N", "live": False, "store": "",
-     "line": "One-line description coming soon.",   # TODO: Emily to send
-     "promise": "Coming soon."},
+     "line": "",
+     "promise": ""},
 ]
 APP_COUNT_WORD = "Two"
 
@@ -353,12 +353,12 @@ page("/services/", "App Development Services: Build and Launch Your iOS App | Od
 def work_card(a, n):
     status = '<span class="status live">On the App Store</span>' if a.get("live") else '<span class="status">Coming soon</span>'
     store = (f'<a class="store" href="{a["store"]}" target="_blank" rel="noopener"> View on the App Store</a>'
-             if a["store"] else '<span class="store pending">App Store link coming soon</span>')
+             if a["store"] else "")
     return f'''        <article class="tag {a["key"] if a["key"] != "nell" else "faith"}" id="{a["key"]}">
           <div class="tag-top"><span class="num">No. {n:03d}</span>{status}</div>
           <div class="tag-head">{app_icon(a, "lg")}<h3>{a["name"]}</h3></div>
-          <p class="promise">{a["promise"]}</p>
-          <p style="margin:0">{a["line"]}</p>
+          {f'<p class="promise">{a["promise"]}</p>' if a["promise"] else ""}
+          {f'<p style="margin:0">{a["line"]}</p>' if a["line"] else ""}
           {store}
         </article>'''
 
